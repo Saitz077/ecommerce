@@ -1,0 +1,108 @@
+@model Entities.Models.Order
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Page title & breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Detaylar - #@Model.OrderId</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Carrot</a></li>
+                    <li><a href="@Url.Action("Index", "AdminOrder", new { area = "Admin" })">Sipariş Listesi</a></li>
+                    <li>Detaylar</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Sipariş Bilgisi</h4>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <div class="order-details">
+                            <p><strong>Müşteri:</strong> @(Model.User?.Name ?? "Bilinmiyor")</p>
+                            <p><strong>Adres:</strong> @(Model.ShippingAddress ?? "Adres Bilinmiyor")</p>
+                            <p><strong>Toplam Tutar:</strong> @Model.TotalPrice.ToString("C")</p>
+                            <p><strong>Durum:</strong> <span
+                                    class="@GetStatusClass(Model.Status)">@Model.Status.ToString()</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Ordered Products</h4>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Adet</th>
+                                        <th>Fiyat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.OrderItems)
+                                    {
+                                        <tr>
+                                            <td>@(item.Product?.Name ?? "Ürün Bulunamadı")</td>
+                                            <td>@item.Quantity</td>
+                                            <td>@item.Price.ToString("C")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Update Order Status</h4>
+                    </div>
+                    <form method="post" action="@Url.Action("UpdateStatus", "AdminOrder", new { area = "Admin" })">
+                        <input type="hidden" name="id" value="@Model.OrderId" />
+                        <label for="status"><strong>Durum Seç:</strong></label>
+                        <select name="status" id="status" class="form-control">
+                            <option value="@((int)OrderStatus.Pending)"
+                                selected="@(Model.Status == OrderStatus.Pending)">Beklemede</option>
+                            <option value="@((int)OrderStatus.Processing)"
+                                selected="@(Model.Status == OrderStatus.Processing)">Hazırlanıyor</option>
+                            <option value="@((int)OrderStatus.Shipped)"
+                                selected="@(Model.Status == OrderStatus.Shipped)">Kargoya Verildi</option>
+                            <option value="@((int)OrderStatus.Delivered)"
+                                selected="@(Model.Status == OrderStatus.Delivered)">Teslim Edildi</option>
+                            <option value="@((int)OrderStatus.Cancelled)"
+                                selected="@(Model.Status == OrderStatus.Cancelled)">İptal Edildi</option>
+                        </select>
+                        <br />
+                        <button type="submit" class="btn btn-success">Güncelle</button>
+                    </form>
+
+                </div>
+
+                <a href="@Url.Action("Index", "AdminOrder", new { area = "Admin" })"
+                    class="btn btn-secondary mt-3">Geri</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    public string GetStatusClass(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Pending => "pending",
+            OrderStatus.Processing => "processing",
+            OrderStatus.Shipped => "shipped",
+            OrderStatus.Delivered => "delivered",
+            OrderStatus.Cancelled => "cancelled",
+            _ => ""
+        };
+    }
+}

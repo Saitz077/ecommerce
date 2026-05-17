@@ -1,0 +1,20 @@
+using System.Text.Json;
+
+namespace EcomApp.Infrastructure.Extensions
+
+{
+    public static class SessionExtension
+    {
+        public static void SetJson<T>(this ISession session,string key,T value)
+        {
+            session.SetString(key,JsonSerializer.Serialize(value));
+        }
+        
+        public static T? GetJson<T>(this ISession session,string key){
+            var data = session.GetString(key);
+            return data is null
+            ? default(T)
+            : JsonSerializer.Deserialize<T>(data);
+        }
+    }
+}

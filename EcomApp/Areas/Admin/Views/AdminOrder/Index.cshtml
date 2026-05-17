@@ -1,0 +1,102 @@
+@model IEnumerable<Entities.Models.Order>
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Page title & breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Siparişler</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Panel</a></li>
+                    <li>Siparişler</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="cr-card" id="ordertbl">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Recent Orders</h4>
+                        <div class="header-tools">
+                            <a href="javascript:void(0)" class="m-r-10 cr-full-card"><i class="ri-fullscreen-line"></i></a>
+                            <div class="cr-date-range dots">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <div class="order-table">
+                            <div class="table-responsive tbl-1200">
+                                <table id="recent_order" class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Müşteri</th>
+                                            <th>Toplam Tutar</th>
+                                            <th>Durum</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var order in Model)
+                                        {
+                                            <tr>
+                                                <td class="token">#@order.OrderId</td>
+                                                <td>@(order.User?.Name ?? "Bilinmiyor")</td>
+                                                <td>@order.TotalPrice.ToString("C")</td>
+                                                <td class="@GetStatusClass(order.Status)">
+                                                    @order.Status.ToString()
+                                                </td>
+                                                <td>
+                                                    <a href="@Url.Action("Details", "AdminOrder", new { id = order.OrderId, area = "Admin" })" class="btn btn-info">Detaylar</a>
+                                                    
+                                                    <form asp-action="UpdateStatus" asp-controller="AdminOrder" asp-area="Admin" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@order.OrderId" />
+                                                        <select name="status" class="form-select d-inline w-auto">
+                                                            <option value="@((int)OrderStatus.Pending)" selected="@(order.Status == OrderStatus.Pending)">Beklemede</option>
+                                                            <option value="@((int)OrderStatus.Processing)" selected="@(order.Status == OrderStatus.Processing)">İşleniyor</option>
+                                                            <option value="@((int)OrderStatus.Shipped)" selected="@(order.Status == OrderStatus.Shipped)">Kargolandı</option>
+                                                            <option value="@((int)OrderStatus.Delivered)" selected="@(order.Status == OrderStatus.Delivered)">Teslim Edildi</option>
+                                                            <option value="@((int)OrderStatus.Cancelled)" selected="@(order.Status == OrderStatus.Cancelled)">İptal Edildi</option>
+                                                        </select>
+                                                        <button type="submit" class="btn btn-warning">Durumu Güncelle</button>
+                                                    </form>
+
+                                                    <a href="@Url.Action("GenerateInvoice", "AdminOrder", new { id = order.OrderId, area = "Admin" })" class="btn btn-secondary">Fatura Oluştur</a>
+
+                                                    <a href="@Url.Action("CheckPaymentStatus", "AdminOrder", new { id = order.OrderId, area = "Admin" })" class="btn btn-primary">Ödeme Kontrol</a>
+
+                                                    <form asp-action="CancelOrder" asp-controller="AdminOrder" asp-area="Admin" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@order.OrderId" />
+                                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Bu siparişi iptal etmek istediğinizden emin misiniz?');">
+                                                            İptal Et
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    public string GetStatusClass(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Pending => "pending",
+            OrderStatus.Processing => "processing",
+            OrderStatus.Shipped => "shipped",
+            OrderStatus.Delivered => "delivered",
+            OrderStatus.Cancelled => "cancelled",
+            _ => ""
+        };
+    }
+}

@@ -1,0 +1,83 @@
+﻿@model Entities.DTOs.RegisterDTO
+
+<section class="section-breadcrumb">
+    <div class="cr-breadcrumb-image">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cr-breadcrumb-title">
+                        <h2>Register</h2>
+                        <span><a href="index.html">Home</a> - Register</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Register -->
+<section class="section-login padding-tb-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="cr-login" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <div class="form-logo">
+                        <img src="assets/img/logo/logo.png" alt="logo">
+                    </div>
+                    <!-- Başarısız giriş durumunda hata mesajlarını göstermek için -->
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <form asp-controller="Account" asp-action="Register" method="post" class="cr-content-form">
+                        <div class="form-group">
+                            <label asp-for="Name">Name*</label>
+                            <input asp-for="Name" class="cr-form-control" placeholder="Enter Your Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Email">Email*</label>
+                            <input asp-for="Email" class="cr-form-control" placeholder="Enter Your Email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Password">Password*</label>
+                            <input asp-for="Password" type="password" class="cr-form-control"
+                                placeholder="Enter Your Password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+
+                            <!-- Şifre kurallarını gösteren alan -->
+                            <small class="text-muted">
+                                Şifre en az <strong>8 karakter</strong> uzunluğunda olmalı,
+                                en az <strong>1 büyük harf</strong>, <strong>1 küçük harf</strong> ve <strong>1
+                                    rakam</strong içermelidir. </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ConfirmPassword">Confirm Password*</label>
+                            <input asp-for="ConfirmPassword" type="password" class="cr-form-control"
+                                placeholder="Confirm Your Password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PhoneNumber">Phone Number</label>
+                            <input asp-for="PhoneNumber" class="cr-form-control"
+                                placeholder="Enter Your Phone Number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Address">Address</label>
+                            <textarea asp-for="Address" class="cr-form-control"
+                                placeholder="Enter Your Address"></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                        <br>
+                        <div class="login-buttons d-flex justify-content-between align-items-center">
+                            <button type="submit" class="cr-button">Register</button>
+                            <a asp-controller="Account" asp-action="Login" class="link">Already have an account?
+                                Login</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

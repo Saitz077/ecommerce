@@ -1,0 +1,100 @@
+﻿@model Entities.Models.Product
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Sayfa Başlığı ve Breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Ürün Düzenle</h5>
+                 <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Panel</a></li>
+                    <li><a href="@Url.Action("Index", "AdminProduct")">Ürünler</a></li>
+                    <li>Yeni Kategori</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Ürün Bilgileri</h4>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <form asp-action="Edit" data-product-id="@Model.ProductId" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="ProductId" />
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="Name" class="form-label">Ürün Adı</label>
+                                <input asp-for="Name" class="form-control" required />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="Description" class="form-label">Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="Price" class="form-label">Fiyat</label>
+                                <input asp-for="Price" class="form-control" type="number" step="0.01" required />
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="StockQuantity" class="form-label">Stok Miktarı</label>
+                                <input asp-for="StockQuantity" class="form-control" type="number" required />
+                                <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryId" class="form-label">Kategori</label>
+                                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
+                                    <option value="">Kategori Seç</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="Brand" class="form-label">Marka</label>
+                                <input asp-for="Brand" class="form-control" />
+                                <span asp-validation-for="Brand" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" asp-for="IsFeatured" />
+                                <label class="form-check-label">Öne Çıkan Ürün</label>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="ExternalProductId" class="form-label">Dış Ürün ID</label>
+                                <input asp-for="ExternalProductId" class="form-control" />
+                                <span asp-validation-for="ExternalProductId" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label class="form-label">Ürün Resimleri</label>
+                                <p>
+                                    <a asp-action="UploadImage" asp-controller="AdminProductImage" asp-route-productId="@Model.ProductId" class="btn btn-primary">
+                                        Ürün Resimlerini Yönet
+                                    </a>
+                                </p>
+                            </div>
+                            
+                            <div class="cr-card-footer text-end">
+                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                                <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

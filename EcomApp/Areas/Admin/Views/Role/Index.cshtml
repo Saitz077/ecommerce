@@ -1,0 +1,62 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole<int>>
+
+<section class="section-roles">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="mb-4">Role Management</h2>
+
+                <!-- Yeni Rol Ekleme -->
+                <div class="mb-4">
+                    <h4>Add New Role</h4>
+                    <form asp-controller="Role" asp-action="Create" method="post" class="form-inline">
+                        <div class="form-group mb-2">
+                            <label for="roleName" class="sr-only">Role Name</label>
+                            <input type="text" id="roleName" name="roleName" class="form-control" placeholder="Enter Role Name" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary mb-2 ml-2">Add Role</button>
+                    </form>
+                </div>
+
+                <!-- Roller Listesi -->
+                <div class="table-responsive">
+                    <h4>Existing Roles</h4>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Role ID</th>
+                                <th>Role Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var role in Model)
+                                {
+                                    <tr>
+                                        <td>@role.Id</td>
+                                        <td>@role.Name</td>
+                                        <td>
+                                            <!-- Rolü Silme -->
+                                            <form asp-controller="Role" asp-action="Delete" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@role.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center">No roles available.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,79 @@
+@model IEnumerable<Entities.Models.Wishlist>
+
+@{
+    ViewData["Title"] = "Favori Ürünlerim";
+}
+
+<section class="section-wishlist padding-t-100">
+    <div class="container">
+        <h2>Favori Ürünlerim</h2>
+
+        @if (Model.Any())
+        {
+            <div class="cr-cart-content">
+                <div class="row mb-minus-24">
+                    @foreach (var item in Model)
+                    {
+                        // Ürün için varsayılan resmi belirleyelim
+                        var productImage = item.Product.ProductImages?.FirstOrDefault()?.ImageUrl;
+
+                        // Eğer ürün resmi boşsa veya null ise, varsayılan resim ata
+                        if (string.IsNullOrEmpty(productImage))
+                        {
+                            productImage = "/images/default.jpg";
+                        }
+                        else if (!productImage.StartsWith("/"))
+                        {
+                            productImage = "/" + productImage; // Eğer '/' ile başlamıyorsa başına ekleyelim
+                        }
+
+                        <div class="col-lg-3 col-6 cr-product-box mb-24">
+                            <div class="cr-product-card">
+                                <div class="cr-product-image position-relative">
+                                    <div class="cr-image-inner zoom-image-hover">
+                                        <img src="@productImage" alt="@item.Product.Name"
+                                             onerror="this.onerror=null; this.src='/images/default.jpg'; console.log('Resim yüklenemedi:', this.src);" />
+                                    </div>
+
+                                    <div class="cr-side-view">
+                                        <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Product.ProductId"
+                                           class="model-oraganic-product">
+                                            <i class="ri-eye-line"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="cr-product-details">
+                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Product.ProductId"
+                                       class="title">@item.Product.Name</a>
+                                    <p class="cr-price">
+                                        <span class="new-price">$@item.Product.Price</span>
+                                    </p>
+
+                                    <div class="d-flex justify-content-between">                                   
+                                        <form method="post" asp-controller="Cart" asp-action="AddToCart" class="add-to-cart-form">
+                                        <input type="hidden" name="productId" value="@item.Product.ProductId" />
+    <button button type="submit" class="btn btn-primary">
+        <i class="ri-shopping-cart-2-line"></i> Sepete Ekle
+    </button>
+</form>
+<form asp-action="Remove" method="post" class="remove-wishlist-form">
+    <input type="hidden" name="wishlistId" value="@item.WishlistId" />
+    <button type="submit" class="btn btn-danger">
+        <i class="ri-heart-line"></i> Kaldır
+    </button>
+</form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <p>Favori listenizde hiç ürün bulunmamaktadır.</p>
+        }
+    </div>
+</section>

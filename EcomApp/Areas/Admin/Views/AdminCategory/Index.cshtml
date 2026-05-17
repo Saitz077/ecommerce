@@ -1,0 +1,81 @@
+@model IEnumerable<Entities.Models.Category>
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Page title & breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Kategoriler</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Panel</a></li>
+                    <li>Kategoriler</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="cr-card" id="categorytbl">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Kategoriler</h4>
+                        <div class="header-tools">
+                            <a href="javascript:void(0)" class="m-r-10 cr-full-card"><i class="ri-fullscreen-line"></i></a>
+                            <div class="cr-date-range dots">
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <div class="order-table">
+                            <div class="table-responsive tbl-1200">
+                                <table id="category_list" class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>İsim</th>
+                                            <th>Açıklama</th>
+                                            <th>Üst Kategori</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var category in Model)
+                                        {
+                                            <tr>
+                                                <td class="token">#@category.CategoryId</td>
+                                                <td>@category.Name</td>
+                                                <td>@category.Description</td>
+                                                <td>
+                                                    @(category.ParentCategory != null ? category.ParentCategory.Name : "Yok")
+                                                </td>
+                                                <td>
+                                                    <a href="@Url.Action("Edit", "AdminCategory", new { id = category.CategoryId, area = "Admin" })" class="btn btn-primary">Düzenle</a>
+
+                                                    <form asp-action="Delete" asp-controller="AdminCategory" asp-area="Admin" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@category.CategoryId" />
+                                                        <button type="submit" class="btn btn-danger" onclick="return confirm('Bu kategoriyi silmek istediğinizden emin misiniz?');">
+                                                            Sil
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                        @if (!Model.Any())
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">Hiç kategori bulunamadı</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cr-card-footer text-end">
+                        <a asp-action="Create" class="btn btn-success">Yeni Kategori Ekle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

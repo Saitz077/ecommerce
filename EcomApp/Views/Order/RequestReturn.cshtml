@@ -1,0 +1,33 @@
+@model Entities.Models.Return
+
+@{
+    ViewData["Title"] = "İade Talebi";
+}
+
+<h2>İade Talebi</h2>
+
+<p>Lütfen iade sebebinizi ve iade miktarını girin.</p>
+
+<form asp-action="RequestReturn" method="post">
+    <input type="hidden" name="OrderId" value="@Model.OrderId" />
+    <input type="hidden" name="ProductId" value="@Model.ProductId" />
+    <input type="hidden" name="UserId" value="@Model.UserId" />
+
+    <div class="mb-3">
+        <label class="form-label">İade Sebebi</label>
+        <textarea class="form-control" name="ReturnReason" required>@Model.ReturnReason</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">İade Edilen Miktar</label>
+        <input type="number" class="form-control" name="ReturnQuantity" min="1" max="@Model.ReturnQuantity" value="@Model.ReturnQuantity" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">İade Bedeli</label>
+        <input type="text" class="form-control" name="ReturnCost" value="@Model.ReturnCost.ToString("C")" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-warning">İade Talebi Gönder</button>
+    <a href="@Url.Action("Index", "Order")" class="btn btn-secondary">İptal</a>
+</form>

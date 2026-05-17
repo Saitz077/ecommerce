@@ -1,0 +1,140 @@
+@model Entities.Models.Product
+
+<!-- Breadcrumb -->
+<section class="section-breadcrumb">
+    <div class="cr-breadcrumb-image">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cr-breadcrumb-title">
+                        <h2>@Model.Name</h2>
+                        <span><a href="@Url.Action("Index", "Home")">Ana Sayfa</a> - @Model.Name</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ürün Detayları -->
+<section class="section-product padding-t-100">
+    <div class="container">
+        <div class="row mb-minus-24">
+            <div class="col-xxl-4 col-xl-5 col-md-6 col-12 mb-24">
+                <div class="vehicle-detail-banner banner-content clearfix">
+                    <div class="banner-slider">
+                        <div class="slider slider-for">
+                            @foreach (var image in Model.ProductImages)
+                            {
+                                <div class="slider-banner-image">
+                                    <div class="zoom-image-hover">
+                                        <img src="@image.ImageUrl" alt="@Model.Name" class="product-image">
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="slider slider-nav thumb-image">
+                            @foreach (var image in Model.ProductImages)
+                            {
+                                <div class="thumbnail-image">
+                                    <div class="thumbImg">
+                                        <img src="@image.ImageUrl" alt="@Model.Name">
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-8 col-xl-7 col-md-6 col-12 mb-24">
+                <div class="cr-size-and-weight-contain">
+                    <h2 class="heading">@Model.Name</h2>
+                    <p>@Model.Description</p>
+                </div>
+                <div class="cr-size-and-weight">
+                    <div class="cr-review-star">
+                        <div class="cr-star">
+                            @for (int i = 0; i < Math.Round(Model.AverageRating); i++)
+                             {
+                                <i class="ri-star-fill"></i>
+                                }
+                        </div>
+                        <p>(@Model.Reviews.Count() Yorum)</p>
+
+                    </div>
+                    <div class="list">
+                        <ul>
+                            <li><label>Marka <span>:</span></label> @Model.Brand</li>
+                            <li><label>Fiyat <span>:</span></label> @Model.Price TL</li>
+                            <li><label>Stok Durumu <span>:</span></label> @(Model.StockQuantity > 0 ? "Var" : "Stokta Yok")</li>
+                        </ul>
+                    </div>
+                    <div class="cr-add-card">
+                        <div class="cr-qty-main">
+                            <input type="number" value="1" min="1" max="@Model.StockQuantity" class="quantity">
+                            <button type="button" class="plus">+</button>
+                            <button type="button" class="minus">-</button>
+                        </div>
+                        <div class="cr-add-button">
+                            <button type="button" class="cr-button cr-shopping-bag">Sepete Ekle</button>
+                        </div>
+                        <div class="cr-card-icon">
+                            <a href="javascript:void(0)" class="wishlist">
+                                <i class="ri-heart-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürün Yorumları -->
+        <div class="row">
+            <div class="col-12">
+                <div class="cr-paking-delivery">
+                    <ul class="nav nav-tabs" id="myTab">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description">
+                                Açıklama
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review">
+                                Yorumlar (@Model.Reviews.Count())
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="description">
+                            <p>@Model.Description</p>
+                        </div>
+                        <div class="tab-pane fade" id="review">
+                            @foreach (var review in Model.Reviews)
+                            {
+                                <div class="review">
+                                    <span class="name">@review.User.UserName</span>
+                                    <span class="date">@review.CreatedAt.ToString("dd MMM yyyy")</span>
+                                    <div class="cr-star">
+                                        @for (int i = 0; i < review.Rating; i++)
+                                        {
+                                            <i class="ri-star-fill"></i>
+                                        }
+                                    </div>
+                                    <p>@review.Comment</p>
+                                </div>
+                            }
+                            <h4 class="heading">Yorum Ekle</h4>
+                            <form asp-action="AddReview" asp-controller="Product" method="post">
+                                <input type="hidden" name="productId" value="@Model.ProductId" />
+                                <input name="your-name" placeholder="Adınız" type="text" required>
+                                <input name="your-email" placeholder="E-posta*" type="email" required>
+                                <textarea name="comment" placeholder="Yorumunuzu yazın"></textarea>
+                                <button class="cr-button" type="submit">Gönder</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

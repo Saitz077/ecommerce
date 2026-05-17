@@ -1,0 +1,53 @@
+@model Entities.DTOs.UserDtoForUpdate
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Sayfa Başlığı ve Breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Kullanıcı Güncelle</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Panel</a></li>
+                    <li><a href="@Url.Action("Index", "AdminUser")">Kullanıcılar</a></li>
+                    <li>Güncelle</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Kullanıcı Bilgileri</h4>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <form asp-action="Update" method="post">
+                            <div class="form-group mb-3">
+                                <label asp-for="Name" class="form-label">Ad Soyad</label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Address" class="form-label">Adres</label>
+                                <input asp-for="Address" class="form-control" />
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="LastLogin" class="form-label">Son Giriş</label>
+                                <input asp-for="LastLogin" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="LastLogin" class="text-danger"></span>
+                            </div>
+
+                            <div class="cr-card-footer text-end">
+                                <button type="submit" class="btn btn-primary"><i class="ri-save-line"></i> Güncelle</button>
+                                <a asp-action="Index" class="btn btn-secondary"><i class="ri-arrow-go-back-line"></i> Geri Dön</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

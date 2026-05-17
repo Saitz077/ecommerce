@@ -1,0 +1,95 @@
+@model Entities.Models.Cart
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<section class="section-cart padding-t-100">
+    <div class="container">
+        <h2>Sepetim</h2>
+
+        @if (Model != null && Model.CartItems.Any())
+        {
+            <div class="cr-cart-content">
+                <div class="row">
+                    <form asp-action="ProceedToPayment" method="post">
+                        <div class="cr-table-content">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Fiyat</th>
+                                        <th class="text-center">Miktar</th>
+                                        <th>Toplam</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.CartItems)
+                                    {
+                                        // Ürün için varsayılan resmi belirleyelim
+                                        var productImage = item.Product.ProductImages?.FirstOrDefault()?.ImageUrl;
+
+                                        // Eğer ürün resmi boşsa veya null ise, varsayılan resim ata
+                                        if (string.IsNullOrEmpty(productImage))
+                                        {
+                                            productImage = "/images/default.jpg";
+                                        }
+                                        else if (!productImage.StartsWith("/"))
+                                        {
+                                            productImage = "/" + productImage; // Eğer '/' ile başlamıyorsa başına ekleyelim
+                                        }
+
+                                        <tr>
+                                            <td class="cr-cart-name">
+                                                <a href="#">
+                                                    <img src="@productImage" alt="@item.Product.Name" class="cr-cart-img"
+                                                         onerror="this.onerror=null; this.src='/images/default.jpg'; console.log('Resim yüklenemedi:', this.src);" />
+                                                    @item.Product.Name
+                                                </a>
+                                            </td>
+                                            <td class="cr-cart-price">
+                                                <span class="amount">@item.Product.Price.ToString("C")</span>
+                                            </td>
+                                            <td class="cr-cart-qty">
+                                                <div class="cart-qty-plus-minus">
+                                                    <button type="submit" asp-action="IncreaseQuantity" asp-route-cartItemId="@item.CartItemId" class="plus">+</button>
+                                                    <input type="text" value="@item.Quantity" class="quantity" readonly>
+                                                    <button type="submit" asp-action="DecreaseQuantity" asp-route-cartItemId="@item.CartItemId" class="minus">-</button>
+                                                </div>
+                                            </td>
+                                            <td class="cr-cart-subtotal">
+                                                @(item.Quantity * item.Product.Price)
+                                            </td>
+                                            <td class="cr-cart-remove">
+                                                <form asp-action="RemoveFromCart" method="post">
+                                                    <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                                    <button type="submit">
+                                                        <i class="ri-delete-bin-line"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="cr-cart-update-bottom">
+                                    <a href="/" class="cr-links">Alışverişe Devam Et</a>
+                                    <button type="submit" class="cr-button">Ödeme Yap</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p>Sepetinizde ürün bulunmamaktadır.</p>
+        }
+    </div>
+</section>

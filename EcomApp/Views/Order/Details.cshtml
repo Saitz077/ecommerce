@@ -1,0 +1,61 @@
+@model Entities.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş Detayları";
+}
+
+<h2>Sipariş Detayları</h2>
+
+<table class="table">
+    <tr>
+        <th>Sipariş Numarası:</th>
+        <td>@Model.OrderId</td>
+    </tr>
+    <tr>
+        <th>Toplam Tutar:</th>
+        <td>@Model.TotalPrice.ToString("C")</td>
+    </tr>
+    <tr>
+        <th>Durum:</th>
+        <td>@Model.Status</td>
+    </tr>
+    <tr>
+        <th>Kargo Adresi:</th>
+        <td>@Model.ShippingAddress</td>
+    </tr>
+    <tr>
+        <th>Sipariş Tarihi:</th>
+        <td>@Model.CreatedAt.ToString("dd/MM/yyyy")</td>
+    </tr>
+</table>
+
+<h3>Ürünler</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ürün</th>
+            <th>Adet</th>
+            <th>Fiyat</th>
+            <th>İade Talebi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>
+                    @if (Model.Status == OrderStatus.Delivered)
+                    {
+                        <a href="@Url.Action("RequestReturn", "Order", new { orderId = Model.OrderId, productId = item.ProductId })"
+                           class="btn btn-warning btn-sm">İade Talebi</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Index", "Order")" class="btn btn-secondary">Geri</a>

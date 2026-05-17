@@ -1,0 +1,15 @@
+<h2>Sipariþ Durumunu Güncelle - #@Model.OrderId</h2>
+<form method="post" action="@Url.Action("UpdateOrderStatus", "AdminOrder", new { id = Model.OrderId })">
+    <label>Durum Seç:</label>
+    <select name="status" class="form-control">
+        <option value="Pending">Beklemede</option>
+        <option value="Processing">Hazýrlanýyor</option>
+        <option value="Shipped">Kargoya Verildi</option>
+        <option value="Delivered">Teslim Edildi</option>
+        <option value="Cancelled">Ýptal Edildi</option>
+        <option value="Returned">Ýade Edildi</option>
+    </select>
+    <br />
+    <button type="submit" class="btn btn-success">Güncelle</button>
+</form>
+<a href="@Url.Action("Index", "AdminOrder")" class="btn btn-secondary">Geri</a>

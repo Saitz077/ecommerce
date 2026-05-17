@@ -1,0 +1,24 @@
+## [Visual Studio]
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## [Dotnet]
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+## [User Specific]
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## [OS]
+.DS_Store
+Thumbs.db

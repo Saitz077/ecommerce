@@ -1,0 +1,82 @@
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <div class="cr-page-title">
+            <h1>Kontrol Paneli</h1>
+            <div class="cr-breadcrumb">
+                <h5>e-Ticaret</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Home")">Carrot</a></li>
+                    <li>e-Ticaret</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-xl-3 col-md-6">
+                <div class="cr-card">
+                    <div class="cr-card-content label-card">
+                        <div class="title">
+                            <span class="icon icon-1"><i class="ri-shield-user-line"></i></span>
+                            <div class="growth-numbers">
+                                <h4>Müşteriler</h4>
+                                <h5>@Model.TotalUsers</h5>
+                            </div>
+                        </div>
+                        <p class="card-groth up">
+                            <i class="ri-arrow-up-line"></i>
+                            <span>Geçen Ay</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6">
+                <div class="cr-card">
+                    <div class="cr-card-content label-card">
+                        <div class="title">
+                            <span class="icon icon-2"><i class="ri-shopping-bag-3-line"></i></span>
+                            <div class="growth-numbers">
+                                <h4>Siparişler</h4>
+                                <h5>@Model.TotalOrders</h5>
+                            </div>
+                        </div>
+                        <p class="card-groth @(Model.OrderChangePercent >= 0 ? "up" : "down")">
+                            <i class="@(Model.OrderChangePercent >= 0 ? "ri-arrow-up-line" : "ri-arrow-down-line")"></i>
+                            @Model.OrderChangePercent.ToString("F1")%
+                            <span>Geçen Ay</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="cr-card">
+                    <div class="cr-card-content label-card">
+                        <div class="title">
+                            <span class="icon icon-3"><i class="ri-money-dollar-circle-line"></i></span>
+                            <div class="growth-numbers">
+                                <h4>Gelir</h4>
+                                <h5>$@Model.Revenue.ToString("N0")</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="cr-card">
+                    <div class="cr-card-content label-card">
+                        <div class="title">
+                            <span class="icon icon-4"><i class="ri-exchange-dollar-line"></i></span>
+                            <div class="growth-numbers">
+                                <h4>Giderler</h4>
+                                <h5>$@Model.Expenses.ToString("N0")</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

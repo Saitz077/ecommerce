@@ -1,0 +1,27 @@
+@model IEnumerable<Entities.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h2>Categories</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Name</td>
+                <td>
+                    <a asp-controller="Category" asp-action="Products" asp-route-id="@category.CategoryId" class="btn btn-primary">View Products</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

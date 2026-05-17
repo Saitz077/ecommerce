@@ -1,0 +1,30 @@
+@model Entities.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş İptali";
+}
+
+<h2>Siparişi İptal Et</h2>
+
+<p>Gerçekten siparişinizi iptal etmek istiyor musunuz?</p>
+
+<table class="table">
+    <tr>
+        <th>Sipariş Numarası:</th>
+        <td>@Model.OrderId</td>
+    </tr>
+    <tr>
+        <th>Toplam Tutar:</th>
+        <td>@Model.TotalPrice.ToString("C")</td>
+    </tr>
+    <tr>
+        <th>Durum:</th>
+        <td>@Model.Status</td>
+    </tr>
+</table>
+
+<form asp-action="CancelOrder" method="post">
+    <input type="hidden" name="id" value="@Model.OrderId" />
+    <button type="submit" class="btn btn-danger">Evet, İptal Et</button>
+    <a href="@Url.Action("Index", "Order")" class="btn btn-secondary">Hayır, Vazgeç</a>
+</form>

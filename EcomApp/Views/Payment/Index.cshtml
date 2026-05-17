@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Ödeme Sayfası";
+}
+
+<h2>Ödeme Sayfası</h2>
+
+<p>Ödeme yapmak için aşağıdaki butona tıklayın.</p>
+
+<form method="post" asp-controller="Payment" asp-action="ProcessPayment">
+    <button type="submit">Ödeme Yap</button>
+</form>
+
+@if (TempData["PaymentStatus"] != null)
+{
+    <p>@TempData["PaymentStatus"]</p>
+}

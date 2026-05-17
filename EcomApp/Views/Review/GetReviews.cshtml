@@ -1,0 +1,40 @@
+@model IEnumerable<Entities.Models.Review>
+
+<h2>Ürün Yorumları</h2>
+
+@if (!Model.Any())
+{
+    <p>Bu ürün için henüz yorum yapılmamış.</p>
+}
+else
+{
+    <ul>
+        @foreach (var review in Model)
+        {
+            <li>
+                <strong>Kullanıcı ID:</strong> @review.UserId <br />
+                <strong>Puan:</strong> @review.Rating / 5 <br />
+                <strong>Yorum:</strong> @review.Comment <br />
+                <small>@review.CreatedAt.ToString("dd MMM yyyy HH:mm")</small>
+            </li>
+            <hr />
+        }
+    </ul>
+}
+
+<!-- Yeni Yorum Ekleme Formu -->
+<h3>Yorum Yap</h3>
+<form asp-action="CreateReview" method="post">
+    <input type="hidden" name="productId" value="@ViewBag.ProductId" />
+
+    <label for="userId">Kullanıcı ID:</label>
+    <input type="number" name="userId" required class="form-control" />
+
+    <label for="rating">Puan (1-5):</label>
+    <input type="number" name="rating" min="1" max="5" required class="form-control" />
+
+    <label for="comment">Yorum:</label>
+    <textarea name="comment" required class="form-control"></textarea>
+
+    <button type="submit" class="btn btn-primary mt-2">Yorumu Gönder</button>
+</form>

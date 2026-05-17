@@ -1,0 +1,313 @@
+﻿<!-- ========================================================= 
+    Item Name: Carrot - Multipurpose eCommerce HTML Template.
+    Author: ashishmaraviya
+    Version: 2.1
+    Copyright 2024
+ ============================================================-->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="ecommerce, market, shop, mart, cart, deal, multipurpose, marketplace">
+    <meta name="description" content="Carrot - Multipurpose eCommerce HTML Template.">
+    <meta name="author" content="ashishmaraviya">
+
+    <title>Carrot - Multipurpose eCommerce HTML Template</title>
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="~/Frontend/logo/images.png">
+
+    <!-- Icon CSS -->
+    <!-- Material Design Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@mdi/font/css/materialdesignicons.min.css">
+
+
+    <!-- Remix Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+
+
+    <!-- Vendor -->
+    <link href="~/frontend/css/animate.css" rel="stylesheet" />
+    <link href="~/frontend/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/frontend/css/aos.min.css" rel="stylesheet" />
+    <link href="~/frontend/css/range-slider.css" rel="stylesheet" />
+    <link href="~/frontend/css/swiper-bundle.min.css" rel="stylesheet" />
+    <link href="~/frontend/css/jquery.slick.css" rel="stylesheet" />
+    <link href="~/frontend/css/slick-theme.css" rel="stylesheet" />
+
+    <!-- Main CSS -->
+    <link href="~/frontend/css/style.css" rel="stylesheet" />
+</head>
+
+<body class="body-bg-6">
+
+    <!-- Loader -->
+    <div id="cr-overlay">
+        <span class="loader"></span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="top-header">
+                        <a asp-controller="Home" asp-action="Index" class="cr-logo">
+                            <img src="/Frontend/logo/images.png" alt="logo" class="logo">
+                            <!--<img src="assets/img/logo/dark-logo.png" alt="dark-logo" class="dark-logo"> -->
+                        </a>
+                        <form class="cr-search" asp-controller="Product" asp-action="Search" method="post">
+                            <input class="search-input" type="text" name="searchTerm" placeholder="Ürünleri Ara..."
+                                required>
+
+                            <button type="submit" class="search-btn">
+                                <i class="ri-search-line"></i>
+                            </button>
+                        </form>
+
+                        <div class="cr-right-bar">
+                            <ul class="navbar-nav">
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle cr-right-bar-item" href="#">
+                                        <i class="ri-user-3-line"></i>
+                                        <span>Hesap</span>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Account"
+                                                asp-action="Register">Kayıt Ol</a></li>
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Çıkış
+                                                    Yap</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Login">Giriş
+                                                    Yap</a></li>
+                                        }
+                                    </ul>
+                                </li>
+                            </ul>
+
+                            <a asp-controller="Wishlist" asp-action="Index" class="cr-right-bar-item">
+                                <i class="ri-heart-3-line"></i>
+                                <span> İstek Listesi</span>
+                            </a>
+
+                            <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-dark">
+                                <i class="ri-shopping-cart-line"></i> Sepetim
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cr-fix" id="cr-main-menu-desk">
+            <div class="container">
+                <div class="cr-menu-list">
+                    <div class="cr-category-icon-block">
+                        <div class="cr-category-menu">
+                            <div class="cr-category-toggle">
+                                <i class="ri-menu-2-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="navbar navbar-expand-lg">
+                        <a href="#" class="navbar-toggler shadow-none">
+                            <i class="ri-menu-3-line"></i>
+                        </a>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewData["ActivePage"] as string == "Index" ? "active" : "")"
+                                        asp-controller="Home" asp-action="Index">
+                                        Ana Sayfa
+                                    </a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        Kategoriler
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Category" asp-action="Index">Tüm
+                                                Kategoriler</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        Ürünler
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Product" asp-action="Index">Tüm
+                                                Ürünler</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        Sepet
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Cart"
+                                                asp-action="Index">Sepetim</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        Siparişler
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Order"
+                                                asp-action="Index">Siparişlerim</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        İstek Listesi
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-controller="Wishlist" asp-action="Index">İstek
+                                                Listem</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                    <div class="cr-calling">
+                        <i class="ri-phone-line"></i>
+                        <a href="#">+123 ( 456 ) ( 7890 )</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    @RenderBody()
+
+
+    <!-- Tab to top -->
+    <a href="#Top" class="back-to-top result-placeholder">
+        <i class="ri-arrow-up-line"></i>
+        <div class="back-to-top-wrap">
+            <svg viewBox="-1 -1 102 102">
+                <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+            </svg>
+        </div>
+    </a>
+
+
+
+    <!-- Side-tool -->
+    <div class="cr-tool-overlay"></div>
+    <div class="cr-tool">
+        <div class="cr-tool-btn">
+            <a href="javascript:void(0)" class="btn-cr-tool result-placeholder">
+                <i class="ri-settings-line"></i>
+            </a>
+            <div class="color-variant">
+                <div class="cr-bar-title">
+                    <h6>Araçlar</h6>
+                    <a href="javascript:void(0)" class="close-tools">
+                        <i class="ri-close-line"></i>
+                    </a>
+                </div>
+                <div class="cr-tools-detail">
+                    <div class="heading">
+                        <h2>Renk Seç</h2>
+                    </div>
+                    <ul class="cr-color">
+                        <li class="colors c1 active-colors">
+                        </li>
+                        <li class="colors c2">
+                        </li>
+                        <li class="colors c3">
+                        </li>
+                        <li class="colors c4">
+                        </li>
+                        <li class="colors c5">
+                        </li>
+                        <li class="colors c6">
+                        </li>
+                        <li class="colors c7">
+                        </li>
+                        <li class="colors c8">
+                        </li>
+                        <li class="colors c9">
+                        </li>
+                        <li class="colors c10">
+                        </li>
+                    </ul>
+                </div>
+                <div class="cr-tools-detail">
+                    <div class="heading">
+                        <h2>Koyu Mod</h2>
+                    </div>
+                    <ul class="dark-mode">
+                        <li class="dark">
+                        </li>
+                        <li class="white active-dark-mode">
+                        </li>
+                    </ul>
+                </div>
+                <div class="cr-tools-detail">
+                    <div class="heading">
+                        <h2>RTL Mod</h2>
+                    </div>
+                    <ul class="rtl-mode">
+                        <li class="rtl">
+                            <img src="assets/img/tool/rtl.png" alt="rtl">
+                        </li>
+                        <li class="ltr active-rtl-mode">
+                            <img src="assets/img/tool/ltr.png" alt="ltr">
+                        </li>
+                    </ul>
+                </div>
+                <div class="cr-tools-detail">
+                    <div class="heading">
+                        <h2>Arka Planlar</h2>
+                    </div>
+                    <ul class="bg-panel">
+                        <li class="bg-1">
+                            <img src="assets/img/shape/bg-shape-1.png" alt="bg-shape-1">
+                        </li>
+                        <li class="bg-2">
+                            <img src="assets/img/shape/bg-shape-2.png" alt="bg-shape-2">
+                        </li>
+                        <li class="bg-3">
+                            <img src="assets/img/shape/bg-shape-3.png" alt="bg-shape-3">
+                        </li>
+                        <li class="bg-4">
+                            <img src="assets/img/shape/bg-shape-4.png" alt="bg-shape-4">
+                        </li>
+                        <li class="bg-5">
+                            <img src="assets/img/shape/bg-shape-5.png" alt="bg-shape-5">
+                        </li>
+                        <li class="bg-6 active-bg-panel">
+                            <img src="assets/img/shape/bg-shape-6.png" alt="bg-shape-6">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Vendor Custom -->
+    <script src="~/frontend/js/jquery-3.6.4.min.js"></script>
+    <script src="~/frontend/js/jquery.zoom.min.js"></script>
+    <script src="~/frontend/js/bootstrap.bundle.min.js"></script>
+    <script src="~/frontend/js/mixitup.min.js"></script>
+
+    <script src="~/frontend/js/range-slider.js"></script>
+    <script src="~/frontend/js/aos.min.js"></script>
+    <script src="~/frontend/js/swiper-bundle.min.js"></script>
+    <script src="~/frontend/js/slick.min.js"></script>
+
+    <!-- Main Custom -->
+    <script src="~/frontend/js/main.js"></script>
+</body>
+
+</html>

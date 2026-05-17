@@ -1,0 +1,38 @@
+@model Entities.Models.User
+
+<div class="cr-main-content">
+    <div class="container-fluid">
+        <!-- Sayfa Başlığı ve Breadcrumb -->
+        <div class="cr-page-title cr-page-title-2">
+            <div class="cr-breadcrumb">
+                <h5>Kullanıcı Detayları</h5>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Dashboard")">Panel</a></li>
+                    <li><a href="@Url.Action("Index", "AdminUser")">Kullanıcılar</a></li>
+                    <li>Detaylar</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="cr-card">
+                    <div class="cr-card-header">
+                        <h4 class="cr-card-title">Kullanıcı Bilgileri</h4>
+                    </div>
+                    <div class="cr-card-content card-default">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><strong>ID:</strong> @Model.Id</li>
+                            <li class="list-group-item"><strong>Kullanıcı Adı:</strong> @Model.UserName</li>
+                            <li class="list-group-item"><strong>Email:</strong> @Model.Email</li>
+                            <li class="list-group-item"><strong>Roller:</strong> @string.Join(", ", ViewBag.UserRoles ?? new List<string>())</li>
+                        </ul>
+                    </div>
+                    <div class="cr-card-footer text-end">
+                        <a asp-action="Index" class="btn btn-secondary"><i class="ri-arrow-go-back-line"></i> Geri Dön</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,117 @@
+@model IEnumerable<Entities.Models.Product>
+
+
+
+
+<style>
+    .cr-product-card {
+        height: 100%;
+        /* Kart yüksekliği sabitleniyor */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .cr-product-image {
+        width: 100%;
+        height: 200px;
+        /* Kart içindeki görselin yüksekliğini sabitle */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .cr-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Görselin boyutunu orantılı ayarlamak için */
+    }
+</style>
+
+<!-- ✅ Ürünleri Kart Görünümünde Listele -->
+<section class="section-products padding-t-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="mb-30" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <div class="cr-banner">
+                        <h2>Ürünleri</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-minus-24" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="300">
+            @foreach (var product in Model)
+            {
+                // Ürün için varsayılan resmi belirleyelim
+                var productImage = product.ProductImages?.FirstOrDefault()?.ImageUrl;
+
+                // Eğer ürün resmi boşsa veya null ise, varsayılan resim ata
+                if (string.IsNullOrEmpty(productImage))
+                {
+                    productImage = "/images/default.jpg";
+                }
+                else if (!productImage.StartsWith("/"))
+                {
+                    productImage = "/" + productImage; // Eğer '/' ile başlamıyorsa başına ekleyelim
+                }
+
+                <div class="col-lg-3 col-6 cr-product-box mb-24">
+                    <div class="cr-product-card">
+                        <div class="cr-product-image position-relative">
+                            <div class="cr-image-inner zoom-image-hover">
+                                <img src="@productImage" alt="@product.Name"
+                                    onerror="this.onerror=null; this.src='/images/default.jpg'; console.log('Resim yüklenemedi:', this.src);" />
+                            </div>
+
+                            <!-- Wishlist Butonu -->
+                            <form method="post" asp-controller="Wishlist" asp-action="Add" class="wishlist-form">
+                                <input type="hidden" name="productId" value="@product.ProductId" />
+                                <button type="submit" class="wishlist-btn">
+                                    <i class="ri-heart-line"></i>
+                                </button>
+                            </form>
+
+                            <div class="cr-side-view">
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId"
+                                    class="model-oraganic-product">
+                                    <i class="ri-eye-line"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="cr-product-details">
+                            <div class="cr-brand">
+                                <a asp-controller="Category" asp-action="Products"
+                                    asp-route-id="@product.CategoryId">@product.Brand</a>
+                                <div class="cr-star">
+                                    <i class="ri-star-fill"></i>
+                                    <i class="ri-star-fill"></i>
+                                    <i class="ri-star-fill"></i>
+                                    <i class="ri-star-line"></i>
+                                    <i class="ri-star-line"></i>
+                                    <p>(4.0)</p>
+                                </div>
+                            </div>
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId"
+                                class="title">@product.Name</a>
+                            <p class="cr-price">
+                                <span class="new-price">$@product.Price</span>
+                            </p>
+
+                            <!-- Sepete Ekle Butonu -->
+                            <form method="post" asp-controller="Cart" asp-action="AddToCart" class="add-to-cart-form">
+                                <input type="hidden" name="productId" value="@product.ProductId" />
+                                <input type="number" name="quantity" value="1" min="1" class="form-control d-inline w-25" />
+                                <button type="submit" class="btn btn-primary">🛒 Sepete Ekle</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</section>

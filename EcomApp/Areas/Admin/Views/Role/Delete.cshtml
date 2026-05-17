@@ -1,0 +1,19 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole<int>
+
+<section class="section-delete-role">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <h2 class="mb-4">Delete Role</h2>
+
+                <p>Are you sure you want to delete the role <strong>@Model.Name</strong>?</p>
+
+                <form asp-controller="Role" asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
